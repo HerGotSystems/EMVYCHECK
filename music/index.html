@@ -2134,7 +2134,8 @@ resize();
 if (visualsOn) startDraw();
  
 // ── LOAD PLAYLIST ─────────────────────────────────────────────────────────────
-fetch('https://media.emvycheck.com/playlist.json')
+// Always fetch the latest R2 catalogue, including on browsers with a stale HTTP cache.
+fetch('https://media.emvycheck.com/playlist.json?refresh=' + Date.now(), { cache: 'no-store' })
   .then(function(r) { return r.json(); })
   .then(function(data) {
     ALBUMS = data.albums;
